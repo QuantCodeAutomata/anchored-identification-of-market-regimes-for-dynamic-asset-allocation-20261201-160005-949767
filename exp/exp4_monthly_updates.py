@@ -164,7 +164,7 @@ def _frozen_portfolio(panel, returns: pd.DataFrame, scores: pd.DataFrame) -> pd.
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true")
-    args = parser.parse_args()  # noqa: F841 - placeholder for symmetry with other exps
+    args = parser.parse_args()  # noqa: F841 - kept for symmetry with other experiments
 
     RESULTS.mkdir(parents=True, exist_ok=True)
     panel = build_panel()

@@ -104,7 +104,7 @@ SIGN_TEMPLATE_VOL: np.ndarray = np.array(
 # table default to 1.0. SPXT/VIX/LUACOAS columns under Crisis and Fragile are
 # weighted toward the stress regimes; Inflation gives extra weight to BCIT1T,
 # BCOMTR, DXY, LUATTRUU and YC_10Y_3M; Expansion to LF98TRUU; and the Fragile
-# row gives MXEF 1.5. Values beyond the eight rows retrieved from Table D.5
+# row gives MXEF 1.5. Values outside the eight rows listed in Table D.5
 # default to 1.0.
 HUNGARIAN_MULTIPLIERS: np.ndarray = np.ones((K_REGIMES, len(INDICATOR_NAMES)), dtype=float)
 _IDX = {name: i for i, name in enumerate(INDICATOR_NAMES)}
