@@ -507,8 +507,10 @@ def _fit_em(
     is_student = family in ("SMM", "SHMM")
     # ---- Initialisation ---------------------------------------------------
     means, labels = _template_initial_means(X, random_state=random_state)
-    if method != "hungarian":
-        means = _project_means_oaci(means) if method == "oaci" else _project_means_constrained(means)
+    if method == "oaci":
+        means = _project_means_oaci(means)
+    elif method == "constrained":
+        means = _project_means_constrained(means)
     sigma2 = np.ones((K_REGIMES, d))
     for k in range(K_REGIMES):
         mask = labels == k
@@ -645,17 +647,10 @@ def fit_model(
     """
     best: RegimeModel | None = None
     for r in range(n_restarts):
-        fit_method: IdentMethod = method if method != "hungarian" else "oaci"
-        # Hungarian: fit with no anchors and no projections -> plain EM.
         if method == "hungarian":
-            model = _fit_em(X, family, "oaci", anchors=None, random_state=r, max_iter=max_iter)
-            # Strip the OACI-specific adjustments by rerunning plain EM.
-            model = _fit_em(X, family, "constrained", anchors=None, random_state=r, max_iter=max_iter)
-            model = RegimeModel(
-                family=family, method="hungarian", weights=model.weights, means=model.means,
-                sigma2=model.sigma2, transition=model.transition, log_likelihood=model.log_likelihood,
-                is_hmm=model.is_hmm, is_student_t=model.is_student_t,
-            )
+            # Fit unconstrained EM (no projection, no caps, no anchors) then
+            # reorder components via the Hungarian assignment (Section 3, D.1).
+            model = _fit_em(X, family, "hungarian", anchors=None, random_state=r, max_iter=max_iter)
             model = _hungarian_relabel(model)
         else:
             model = _fit_em(X, family, method, anchors=anchors, random_state=r, max_iter=max_iter)

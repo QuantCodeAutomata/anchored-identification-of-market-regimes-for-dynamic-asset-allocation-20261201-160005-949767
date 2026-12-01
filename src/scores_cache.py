@@ -49,22 +49,19 @@ def load_or_run(
     last = panel_z.index.max().strftime("%Y-%m-%d")
     key = _key(family, method, first, last, start, n_restarts)
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    smooth_path = CACHE_DIR / f"{key}_smoothed.parquet"
-    raw_path = CACHE_DIR / f"{key}_raw.parquet"
-    discrete_path = CACHE_DIR / f"{key}_discrete.parquet"
-    if use_cache and smooth_path.exists() and raw_path.exists() and discrete_path.exists():
-        smoothed = pd.read_parquet(smooth_path)
-        raw = pd.read_parquet(raw_path)
-        discrete = pd.read_parquet(discrete_path)["regime"]
-        return WalkForwardResult(raw=raw, smoothed=smoothed, discrete=discrete)
+    path = CACHE_DIR / f"{key}.pkl"
+    if use_cache and path.exists():
+        obj = pd.read_pickle(path)
+        return WalkForwardResult(raw=obj["raw"], smoothed=obj["smoothed"], discrete=obj["discrete"])
     result = run_walkforward(
         panel_z=panel_z, family=family, method=method,
         start=start, n_restarts=n_restarts, refit_frequency=refit_frequency,
     )
     try:
-        result.smoothed.to_parquet(smooth_path)
-        result.raw.to_parquet(raw_path)
-        result.discrete.to_frame(name="regime").to_parquet(discrete_path)
+        pd.to_pickle(
+            {"raw": result.raw, "smoothed": result.smoothed, "discrete": result.discrete},
+            path,
+        )
     except Exception:
         pass  # caching is best-effort; failure must not break the run
     return result
