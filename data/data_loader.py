@@ -241,6 +241,11 @@ def load_fred_series(
         if end_date:
             url += f"&coed={end_date}"
         resp = requests.get(url, timeout=120)
+        if resp.status_code == 404:
+            # Series renamed or discontinued - return an empty column instead
+            # of failing the whole batch.
+            frames.append(pd.DataFrame(columns=[sid]))
+            continue
         if resp.status_code != 200:
             raise DataloaderError(f"FRED {sid}: HTTP {resp.status_code}")
         df = pd.read_csv(io.BytesIO(resp.content))
@@ -252,7 +257,12 @@ def load_fred_series(
         # Values may contain "." for missing observations.
         df[sid] = pd.to_numeric(df[sid], errors="coerce")
         frames.append(df[[sid]])
-    out = pd.concat(frames, axis=1).sort_index()
+    non_empty = [f for f in frames if not f.empty]
+    if not non_empty:
+        # Every series 404'd. Do not cache - let the caller handle it.
+        return pd.DataFrame()
+    out = pd.concat(non_empty, axis=1).sort_index()
+    out.index.name = "date"
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     out.reset_index().to_csv(cache_path, index=False)
     return out
