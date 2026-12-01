@@ -503,6 +503,7 @@ def _fit_em(
     Gaussian vs Student-t emissions.
     """
     n, d = X.shape
+    family = _canonical_family(family)
     is_hmm = family in ("GHMM", "SHMM")
     is_student = family in ("SMM", "SHMM")
     # ---- Initialisation ---------------------------------------------------
@@ -628,6 +629,21 @@ def _hungarian_relabel(model: RegimeModel) -> RegimeModel:
 # ---------------------------------------------------------------------------
 # Public fit entry points.
 # ---------------------------------------------------------------------------
+
+_FAMILY_ALIASES = {
+    "mixture_gaussian": "GMM", "mixture_student": "SMM",
+    "hmm_gaussian": "GHMM", "hmm_student": "SHMM",
+    "GMM": "GMM", "SMM": "SMM", "GHMM": "GHMM", "SHMM": "SHMM",
+}
+
+
+def _canonical_family(family: str) -> str:
+    """Accept both short (``GMM``/``SMM``/``GHMM``/``SHMM``) and long
+    (``mixture_gaussian`` etc.) family names and return the short form."""
+    if family not in _FAMILY_ALIASES:
+        raise ValueError(f"Unknown model family: {family!r}")
+    return _FAMILY_ALIASES[family]
+
 
 def fit_model(
     X: np.ndarray,

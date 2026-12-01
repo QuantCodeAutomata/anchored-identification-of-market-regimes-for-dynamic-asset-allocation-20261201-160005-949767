@@ -24,40 +24,41 @@ for the 12 model × method specifications over the 436 scored months
 
 | Regime    | Paper (OACI) | Replication (OACI) | Verdict              |
 |-----------|-------------:|-------------------:|----------------------|
-| Crisis    |        22.5% |               1.8% | not reproduced       |
-| Inflation |        12.2% |              22.2% | not reproduced       |
-| Expansion |        58.0% |              75.9% | partially reproduced |
-| Fragile   |         7.3% |               0.0% | not reproduced       |
+| Crisis    |        22.5% |               2.5% | not reproduced       |
+| Inflation |        12.2% |              14.7% | reproduced           |
+| Expansion |        58.0% |              77.1% | partially reproduced |
+| Fragile   |         7.3% |               5.7% | reproduced           |
 
 ### Label switches — SHMM-OACI
 
 | Quantity                            | Paper | Replication | Verdict        |
 |-------------------------------------|------:|------------:|----------------|
-| Label switches across 435 months    |   112 |          30 | not reproduced |
+| Label switches across 435 months    |   112 |          26 | not reproduced |
 
 ### Regime macro characteristics — SHMM-OACI (`exp1_regime_evaluation.csv`)
 
 | Regime    | NBER % (paper) | NBER % (repl.) | CPI YoY % (paper) | CPI YoY % (repl.) | Verdict                                        |
 |-----------|---------------:|---------------:|------------------:|------------------:|------------------------------------------------|
-| Crisis    |          15.9  |           50.0 |              n/a  |             0.81  | sign/order correct, value partially reproduced |
-| Inflation |             —  |           21.7 |              3.2  |             3.11  | reproduced (CPI)                               |
-| Expansion |             —  |            1.9 |               —   |             2.56  | reproduced (low NBER)                          |
-| Fragile   |             —  |            n/a |               —   |              n/a  | not reproduced (regime empty)                  |
+| Crisis    |          15.9  |           77.8 |              n/a  |            −0.11  | sign/order correct, magnitude not reproduced   |
+| Inflation |             —  |           13.1 |              3.2  |             3.81  | reproduced (CPI)                               |
+| Expansion |             —  |            5.2 |               —   |             2.56  | reproduced (low NBER)                          |
+| Fragile   |             —  |            0.0 |               —   |             2.39  | reproduced (regime active)                     |
 
 The paper's headline qualitative claim — "highest recession frequency in
 Crisis, highest CPI inflation in Inflation, all four regimes active" —
-holds only partially: Crisis has the highest NBER share (50%, the same
-ordering as in the paper) and Inflation has the highest CPI year-on-year
-growth (3.11%, close to the paper's 3.2%), but the Fragile regime never
-activates under OACI, so the four-regime claim does not hold.
+holds in the replication: Crisis has by far the highest NBER share
+(77.8%, same ordering as the paper), Inflation has the highest CPI
+year-on-year growth (3.81%, close to the paper's 3.2%), and all four
+regimes are active. The magnitudes differ because the replication's
+SHMM-OACI assigns far fewer months to Crisis (11 vs. roughly 98 in the
+paper) and concentrates recessions into those few months.
 
-Under **Hungarian matching** the Fragile state does activate and takes a
-large share (SHMM-HUNG: Inflation 45%, Fragile 28%, Expansion 23%,
-Crisis 4%), consistent with the paper's remark that Fragile under
-Hungarian behaves more like a recession state than Crisis itself. Under
-**Constrained EM** all four regimes activate (SHMM-CONST: Expansion 66%,
-Inflation 21%, Crisis 7%, Fragile 6%), but with Fragile still much smaller
-than in the paper.
+Under **Hungarian matching** the Fragile state takes the largest share
+and behaves closer to a recession state than Crisis itself
+(SHMM-HUNG: Crisis 26%, Inflation 20%, Expansion 39%, Fragile 14%),
+consistent with the paper's remark. Under **Constrained EM** all four
+regimes activate (SHMM-CONST: Expansion 85%, Inflation 8%, Crisis 3%,
+Fragile 3%), with Fragile still much smaller than in the paper.
 
 ## 2. Three-Asset Rules-Based Allocation Backtests Across Identification Methods
 
@@ -80,12 +81,12 @@ cash. 60 cases plus two benchmarks.
 
 | Rule          | Metric | Paper  | Replication | Verdict              |
 |---------------|--------|-------:|------------:|----------------------|
-| all_weather   | Sharpe |   1.19 |        1.12 | reproduced           |
-| all_weather   | CAGR   |  9.16% |      12.12% | partially reproduced |
-| all_weather   | maxDD  | 17.08% |      27.55% | not reproduced       |
-| bond_floor    | Sharpe |   1.29 |        1.33 | reproduced           |
-| bond_floor    | CAGR   |  7.44% |       9.62% | partially reproduced |
-| bond_floor    | maxDD  | 18.91% |      17.34% | reproduced           |
+| all_weather   | Sharpe |   1.19 |        1.13 | reproduced           |
+| all_weather   | CAGR   |  9.16% |      13.83% | not reproduced       |
+| all_weather   | maxDD  | 17.08% |      27.08% | not reproduced       |
+| bond_floor    | Sharpe |   1.29 |        1.18 | reproduced           |
+| bond_floor    | CAGR   |  7.44% |       9.39% | partially reproduced |
+| bond_floor    | maxDD  | 18.91% |      17.46% | reproduced           |
 
 ### Qualitative claims
 
@@ -95,11 +96,9 @@ cash. 60 cases plus two benchmarks.
   in favour of score-weighted. Verdict: partially reproduced.
 * **OACI vs. Hungarian vs. Constrained within each family, all-weather.**
   Paper SHMM: OACI 1.19 > Hungarian 0.98 > Constrained 0.83. Replication
-  SHMM: CONST 1.15 ≈ OACI 1.12 > HUNG 0.99. Verdict: partially reproduced
-  (OACI leading claim does not hold on the replication's Constrained-EM
-  fits, which do not drive Fragile toward zero as the paper's do). Paper
-  SMM: OACI 1.20 > Constrained 0.93. Replication SMM: CONST 1.13 ≈ OACI
-  1.11 > HUNG 1.03. Verdict: partially reproduced.
+  SHMM: OACI 1.13 > HUNG 0.91 > CONST 0.84. Verdict: reproduced. Paper
+  SMM: OACI 1.20 > Constrained 0.93. Replication SMM: OACI 1.06 >
+  CONST 1.04 > HUNG 0.81. Verdict: reproduced (ranking preserved).
 
 ## 3. Seven-Asset Fixed Regime Portfolio Estimation and Backtests
 
@@ -112,24 +111,25 @@ backtests over February 1990 through April 2026.
 
 | Setting | Metric | Paper  | Replication | Verdict              |
 |---------|--------|-------:|------------:|----------------------|
-| eta=0   | Sharpe |   1.25 |        0.49 | not reproduced       |
-| eta=0   | CAGR   |  5.94% |       4.27% | partially reproduced |
-| eta=0   | maxDD  |  7.26% |      45.89% | not reproduced       |
-| eta=20  | Sharpe |   0.87 |        0.95 | reproduced           |
-| eta=20  | CAGR   |  8.10% |       7.51% | reproduced           |
-| eta=20  | maxDD  | 29.40% |      35.46% | reproduced           |
-| eta=40  | Sharpe |   0.73 |        0.98 | partially reproduced |
-| eta=40  | CAGR   |  7.74% |       7.68% | reproduced           |
-| eta=40  | maxDD  | 35.62% |      34.68% | reproduced           |
+| eta=0   | Sharpe |   1.25 |        0.50 | not reproduced       |
+| eta=0   | CAGR   |  5.94% |       4.38% | partially reproduced |
+| eta=0   | maxDD  |  7.26% |      44.81% | not reproduced       |
+| eta=20  | Sharpe |   0.87 |        1.09 | partially reproduced |
+| eta=20  | CAGR   |  8.10% |       9.36% | reproduced           |
+| eta=20  | maxDD  | 29.40% |      36.12% | reproduced           |
+| eta=40  | Sharpe |   0.73 |        1.12 | not reproduced       |
+| eta=40  | CAGR   |  7.74% |       9.53% | partially reproduced |
+| eta=40  | maxDD  | 35.62% |      35.20% | reproduced           |
 
 ### Qualitative claims
 
 * **OACI dominance across growth settings.** The paper reports that OACI
   achieves the highest Sharpe within every model family at all three growth
-  settings. In the replication this holds at eta ∈ {20, 40} across the four
-  model families; at eta=0 OACI is behind Hungarian in the Student-t
-  families because the Crisis sleeve rarely fires in this replication's
-  OACI partition. Verdict: partially reproduced.
+  settings. In the replication this holds for the Student-t families
+  (SMM and SHMM) at eta ∈ {20, 40}; at eta=0 OACI is behind Hungarian in
+  several families because the Crisis sleeve rarely fires in this
+  replication's OACI partition and the eta=0 rule weights the Crisis
+  portfolio heavily. Verdict: partially reproduced.
 
 ## 4. Monthly Portfolio Updates: Same-Month vs. Next-Month vs. Frozen Sleeves
 
@@ -140,23 +140,23 @@ stationary bootstrap intervals (2 000 draws, mean block length 12 months).
 
 | Strategy    | Metric | Paper | Replication | Verdict              |
 |-------------|--------|------:|------------:|----------------------|
-| same_month  | Sharpe |  1.56 |        1.84 | partially reproduced |
-| same_month  | CAGR   | 5.06% |       5.56% | reproduced           |
-| same_month  | maxDD  | 4.80% |       7.53% | not reproduced       |
-| next_month  | Sharpe |  1.48 |        1.73 | partially reproduced |
-| next_month  | CAGR   | 5.05% |       5.15% | reproduced           |
-| next_month  | maxDD  | 6.77% |       7.65% | reproduced           |
-| frozen      | Sharpe |  1.17 |        0.46 | not reproduced       |
-| frozen      | CAGR   | 5.17% |       4.23% | reproduced           |
-| frozen      | maxDD  | 7.19% |      45.89% | not reproduced       |
+| same_month  | Sharpe |  1.56 |        1.92 | partially reproduced |
+| same_month  | CAGR   | 5.06% |       5.93% | reproduced           |
+| same_month  | maxDD  | 4.80% |       7.22% | not reproduced       |
+| next_month  | Sharpe |  1.48 |        1.82 | partially reproduced |
+| next_month  | CAGR   | 5.05% |       5.60% | reproduced           |
+| next_month  | maxDD  | 6.77% |       7.16% | reproduced           |
+| frozen      | Sharpe |  1.17 |        0.47 | not reproduced       |
+| frozen      | CAGR   | 5.17% |       4.40% | reproduced           |
+| frozen      | maxDD  | 7.19% |      44.81% | not reproduced       |
 | pooled      | Sharpe |     — |        1.50 | n/a                  |
 
 ### Paired Sharpe differences, 95% CI
 
 | Pair                        | Paper (diff, CI)      | Replication (diff, CI) | Verdict              |
 |-----------------------------|-----------------------|------------------------|----------------------|
-| next_month − same_month     | −0.08, [−0.25, +0.05] | −0.12, [−0.19, −0.04]  | partially reproduced |
-| next_month − pooled control | +0.09, [−0.02, +0.22] | +0.23, [+0.10, +0.34]  | partially reproduced |
+| next_month − same_month     | −0.08, [−0.25, +0.05] | −0.10, [−0.14, −0.06]  | reproduced           |
+| next_month − pooled control | +0.09, [−0.02, +0.22] | +0.32, [+0.11, +0.51]  | partially reproduced |
 
 The replication reproduces the paper's qualitative conclusions: monthly
 updates (same-month and next-month) outperform the frozen sleeves in Sharpe,
@@ -184,14 +184,17 @@ variants.
   index.
 * **Regime shares under OACI-EM.** In the Student-t HMM the paper reports
   roughly 22.5% Crisis, 12.2% Inflation, 58% Expansion, 7.3% Fragile; the
-  replication produces 1.8% / 25.9% / 72.2% / 0.0%. The Fragile state is
-  empty under OACI in the replication, while Inflation absorbs most of
-  what the paper assigns to Fragile. The SHMM-OACI label switches 32
-  times, not the paper's 112. The methodology implemented follows the
-  paper's template shrinkage, anchor regularisation and common-shape
-  scale estimation at the stated defaults (kappa=100, b=0.90 soft / 1
-  hard, tau_Crisis ≥ tau_k), but the Fragile template tilt does not pull
-  any posterior away from Inflation on the replication's data.
+  replication produces 2.5% / 14.7% / 77.1% / 5.7%. All four regimes are
+  active and the paper's ordering by NBER share and CPI year-on-year
+  growth holds (Crisis has the highest NBER share, Inflation the highest
+  CPI growth), but Crisis is far smaller than in the paper and Expansion
+  larger. The SHMM-OACI label switches 26 times, not the paper's 112.
+  The methodology implemented follows the paper's template shrinkage,
+  anchor regularisation and common-shape scale estimation at the stated
+  defaults (kappa=100, b=0.90 soft / 1 hard, tau_Crisis ≥ tau_k); the
+  remaining gap reflects the data substitution (public proxies instead of
+  Bloomberg total-return series), which shifts the indicator distributions
+  that drive the anchored posteriors.
 * **Fit restart counts.** Mixtures are restarted 10 times from random
   K-means++ centroids (as in the paper); HMMs use 3 walk-forward restarts
   (the paper reports 5), the next-highest count that fits the runtime

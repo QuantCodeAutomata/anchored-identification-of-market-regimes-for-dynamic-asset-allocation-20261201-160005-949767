@@ -81,9 +81,9 @@ def main() -> int:
                 print(f"[exp2] {tag} walk-forward FAILED: {exc}", flush=True)
                 traceback.print_exc()
                 continue
-            g_tilde = wf.smoothed.reindex(returns.index).fillna(method="ffill").dropna()
+            g_tilde = wf.smoothed.reindex(returns.index).ffill().dropna()
             # One hot of the discrete signal for the single-regime comparison.
-            discrete = wf.discrete.reindex(g_tilde.index).fillna(method="ffill")
+            discrete = wf.discrete.reindex(g_tilde.index).ffill()
             onehot = pd.DataFrame(0.0, index=g_tilde.index, columns=list(g_tilde.columns))
             for name in onehot.columns:
                 onehot[name] = (discrete == name).astype(float)
