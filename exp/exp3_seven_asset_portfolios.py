@@ -48,10 +48,13 @@ def _static_partition(panel_z: pd.DataFrame) -> pd.Series:
     Only the September 1974 Inflation anchor is eligible; its target is floored
     at 0.90 Inflation responsibility.
     """
-    z_fit = panel_z.loc[:STATIC_PARTITION_END].dropna(how="any")
+    # Indicators unavailable before their native start date (VIX, BCIT1T, DXY,
+    # NEIXCTAT, CU_AU_RATIO) contribute a neutral z-score of 0 rather than
+    # excluding the month; Appendix A proxies are not implemented.
+    z_fit = panel_z.loc[:STATIC_PARTITION_END].fillna(0.0)
     anchors = AnchorSpec(
         indices=np.array([z_fit.index.get_loc(pd.Timestamp("1974-09-30"))]),
-        target=np.array([1]),  # Inflation
+        target_regime=np.array([1]),  # Inflation
         hard=np.array([False]),
         b=np.array([0.90]),
     )
@@ -125,7 +128,7 @@ def main() -> int:
                 print(f"[exp3] {tag} walk-forward FAILED: {exc}", flush=True)
                 traceback.print_exc()
                 continue
-            g_tilde = wf.smoothed.reindex(returns.index).fillna(method="ffill").dropna()
+            g_tilde = wf.smoothed.reindex(returns.index).ffill().dropna()
             for eta in GROWTH_SETTINGS:
                 rp = portfolios_by_eta[eta]
                 target = score_weighted_asset_weights(

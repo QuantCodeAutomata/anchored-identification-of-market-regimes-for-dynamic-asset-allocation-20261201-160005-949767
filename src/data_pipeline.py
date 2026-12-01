@@ -65,7 +65,7 @@ def _etf_monthly_returns(
     # Month-end close.
     monthly = panel.resample("ME").last()
     monthly.index = _month_end(monthly.index)
-    returns = monthly.pct_change()
+    returns = monthly.pct_change(fill_method=None)
     return returns
 
 
@@ -197,7 +197,7 @@ def _build_assets_from(start: str, end: str, fred: pd.DataFrame, meta: dict) -> 
 
     # --- BCOMTR: Commodity TR. DBC from 2006; FRED PPIACO change before.
     cmdy = etf_ret["DBC"].reindex(fred.index)
-    cmdy_proxy = fred["PPIACO"].pct_change()
+    cmdy_proxy = fred["PPIACO"].pct_change(fill_method=None)
     assets["BCOMTR"] = cmdy.combine_first(cmdy_proxy)
     meta["series_sources"]["BCOMTR"] = (
         "DBC ETF total return from 2006-03; FRED PPIACO monthly change before"
@@ -206,7 +206,7 @@ def _build_assets_from(start: str, end: str, fred: pd.DataFrame, meta: dict) -> 
     # --- BCIT1T: TIPS TR. TIP from 2003; duration-based proxy using
     # 10Y real yield (DGS10 - headline CPI change) before.
     tips = etf_ret["TIP"].reindex(fred.index)
-    cpi_yoy = fred["CPIAUCNS"].pct_change(12)
+    cpi_yoy = fred["CPIAUCNS"].pct_change(12, fill_method=None)
     real_y = (fred["DGS10"] / 100.0) - cpi_yoy
     tips_proxy = real_y.shift(1) / 12.0 - 5.0 * (real_y - real_y.shift(1))
     assets["BCIT1T"] = tips.combine_first(tips_proxy)
@@ -217,7 +217,7 @@ def _build_assets_from(start: str, end: str, fred: pd.DataFrame, meta: dict) -> 
     # --- DXY: dollar index return. UUP from 2007; FRED TWEXMMTH monthly
     # change before.
     dxy = etf_ret["UUP"].reindex(fred.index)
-    dxy_proxy = fred["TWEXMMTH"].pct_change()
+    dxy_proxy = fred["TWEXMMTH"].pct_change(fill_method=None)
     assets["DXY"] = dxy.combine_first(dxy_proxy)
     meta["series_sources"]["DXY"] = (
         "UUP ETF return from 2007-03; FRED TWEXMMTH monthly change before"

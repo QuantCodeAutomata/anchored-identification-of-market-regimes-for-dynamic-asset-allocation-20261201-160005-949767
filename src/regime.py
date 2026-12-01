@@ -484,6 +484,7 @@ class AnchorSpec:
     indices: list[int] = field(default_factory=list)   # positions in X
     target_regime: list[int] = field(default_factory=list)
     hard: list[bool] = field(default_factory=list)
+    b: list[float] = field(default_factory=list)       # soft-anchor strength
 
 
 def _fit_em(

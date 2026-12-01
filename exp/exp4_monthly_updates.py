@@ -141,10 +141,13 @@ def _stationary_bootstrap_sharpe_diff(
 def _frozen_portfolio(panel, returns: pd.DataFrame, scores: pd.DataFrame) -> pd.DataFrame:
     """Static Section 5.2 low-growth sleeves held constant from 1990 onward."""
     pre_ret = panel.assets[list(SEVEN_ASSETS)].loc[:STATIC_PARTITION_END].dropna(how="any")
-    z_fit = panel.z.loc[:STATIC_PARTITION_END].dropna(how="any")
+    # Treat missing pre-1990 indicator values as a neutral z-score of 0
+    # (Appendix A proxies for VIX, BCIT1T, DXY, NEIXCTAT, CU_AU_RATIO are not
+    # implemented); keeps the September 1974 Inflation anchor row.
+    z_fit = panel.z.loc[:STATIC_PARTITION_END].fillna(0.0)
     anchors = AnchorSpec(
         indices=np.array([z_fit.index.get_loc(pd.Timestamp("1974-09-30"))]),
-        target=np.array([1]), hard=np.array([False]),
+        target_regime=np.array([1]), hard=np.array([False]),
         b=np.array([0.90]),
     )
     model = fit_model(z_fit.values, family="mixture_gaussian", method="oaci",
@@ -171,7 +174,7 @@ def main() -> int:
         panel.z, family="hmm_student", method="oaci",
         start=WALK_FORWARD_START, n_restarts=RESTARTS_HMM_WALK_RUN,
     )
-    scores = wf.smoothed.reindex(returns.index).fillna(method="ffill").dropna()
+    scores = wf.smoothed.reindex(returns.index).ffill().dropna()
     returns = returns.reindex(scores.index)
 
     strategies: dict[str, pd.DataFrame] = {}

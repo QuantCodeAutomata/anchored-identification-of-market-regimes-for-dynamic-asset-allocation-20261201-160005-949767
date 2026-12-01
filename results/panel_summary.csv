@@ -1,0 +1,21 @@
+indicator,first_obs,last_obs,n_obs,source
+SPXT,1971-04-30,2026-04-30,661,"SPY ETF total return from 1993-02; monthly S&P 500 price (NBER M1109BUSM293NNBR, then FRED SP500) + 4%/12 dividend yield before"
+LUATTRUU,1971-04-30,2026-04-30,661,IEF ETF total return from 2002-08; coupon + -D*dy approximation with D=7.5 on FRED DGS10 before
+YC_10Y_3M,1971-03-31,2026-04-30,662,
+LF98TRUU,1971-04-30,2026-04-30,661,HYG ETF total return from 2007-05; coupon + -D*dy on FRED BAA (D=5) before
+LUACOAS,1971-03-31,2026-04-30,662,
+VIX,1972-03-31,2026-04-30,650,
+BCOMTR,1971-04-30,2026-04-30,661,DBC ETF total return from 2006-03; FRED PPIACO monthly change before
+BCIT1T,1972-04-30,2026-04-30,649,TIP ETF total return from 2004-01; coupon + -D*dy on DGS10 - CPI YoY (D=5) before
+DXY,1973-02-28,2026-04-30,639,UUP ETF return from 2007-03; FRED TWEXMMTH monthly change before
+MXEF,1971-04-30,2026-04-30,661,"EEM ETF total return from 2003-05; 1.2x S&P 500 price return (NBER M1109BUSM293NNBR, then FRED SP500) as world-equity backstop before"
+NEIXCTAT,1972-04-30,2026-04-30,649,"DBMF/KMLM managed-futures ETFs from 2019; equal-weight 12-month momentum on commodities (BCOMTR proxy) and 10Y Treasuries (LUATTRUU proxy), vol-scaled to 8% annualised, before"
+CU_AU_RATIO,1976-02-29,2026-04-30,603,
+asset:SPXT,1971-04-30,2026-04-30,661,"SPY ETF total return from 1993-02; monthly S&P 500 price (NBER M1109BUSM293NNBR, then FRED SP500) + 4%/12 dividend yield before"
+asset:LUATTRUU,1971-04-30,2026-04-30,661,IEF ETF total return from 2002-08; coupon + -D*dy approximation with D=7.5 on FRED DGS10 before
+asset:LF98TRUU,1971-04-30,2026-04-30,661,HYG ETF total return from 2007-05; coupon + -D*dy on FRED BAA (D=5) before
+asset:BCOMTR,1971-04-30,2026-04-30,661,DBC ETF total return from 2006-03; FRED PPIACO monthly change before
+asset:BCIT1T,1972-04-30,2026-04-30,649,TIP ETF total return from 2004-01; coupon + -D*dy on DGS10 - CPI YoY (D=5) before
+asset:DXY,1973-02-28,2026-04-30,639,UUP ETF return from 2007-03; FRED TWEXMMTH monthly change before
+asset:MXEF,1971-04-30,2026-04-30,661,"EEM ETF total return from 2003-05; 1.2x S&P 500 price return (NBER M1109BUSM293NNBR, then FRED SP500) as world-equity backstop before"
+asset:NEIXCTAT,1972-04-30,2026-04-30,649,"DBMF/KMLM managed-futures ETFs from 2019; equal-weight 12-month momentum on commodities (BCOMTR proxy) and 10Y Treasuries (LUATTRUU proxy), vol-scaled to 8% annualised, before"
