@@ -25,15 +25,15 @@ for the 12 model × method specifications over the 436 scored months
 | Regime    | Paper (OACI) | Replication (OACI) | Verdict              |
 |-----------|-------------:|-------------------:|----------------------|
 | Crisis    |        22.5% |               1.8% | not reproduced       |
-| Inflation |        12.2% |              25.9% | not reproduced       |
-| Expansion |        58.0% |              72.2% | partially reproduced |
+| Inflation |        12.2% |              22.2% | not reproduced       |
+| Expansion |        58.0% |              75.9% | partially reproduced |
 | Fragile   |         7.3% |               0.0% | not reproduced       |
 
 ### Label switches — SHMM-OACI
 
 | Quantity                            | Paper | Replication | Verdict        |
 |-------------------------------------|------:|------------:|----------------|
-| Label switches across 435 months    |   112 |          32 | not reproduced |
+| Label switches across 435 months    |   112 |          30 | not reproduced |
 
 ### Regime macro characteristics — SHMM-OACI (`exp1_regime_evaluation.csv`)
 
@@ -51,12 +51,12 @@ ordering as in the paper) and Inflation has the highest CPI year-on-year
 growth (3.11%, close to the paper's 3.2%), but the Fragile regime never
 activates under OACI, so the four-regime claim does not hold.
 
-Under **Hungarian matching** the Fragile state does activate and takes the
-dominant share (SHMM-HUNG: Fragile 48%, Expansion 28%, Inflation 18%,
-Crisis 6%), consistent with the paper's remark that Fragile under
+Under **Hungarian matching** the Fragile state does activate and takes a
+large share (SHMM-HUNG: Inflation 45%, Fragile 28%, Expansion 23%,
+Crisis 4%), consistent with the paper's remark that Fragile under
 Hungarian behaves more like a recession state than Crisis itself. Under
-**Constrained EM** all four regimes activate (SHMM-CONST: Expansion 69%,
-Inflation 19%, Crisis 6%, Fragile 6%), but with Fragile still much smaller
+**Constrained EM** all four regimes activate (SHMM-CONST: Expansion 66%,
+Inflation 21%, Crisis 7%, Fragile 6%), but with Fragile still much smaller
 than in the paper.
 
 ## 2. Three-Asset Rules-Based Allocation Backtests Across Identification Methods
@@ -80,12 +80,12 @@ cash. 60 cases plus two benchmarks.
 
 | Rule          | Metric | Paper  | Replication | Verdict              |
 |---------------|--------|-------:|------------:|----------------------|
-| all_weather   | Sharpe |   1.19 |        1.11 | reproduced           |
-| all_weather   | CAGR   |  9.16% |      11.74% | partially reproduced |
-| all_weather   | maxDD  | 17.08% |      27.80% | not reproduced       |
-| bond_floor    | Sharpe |   1.29 |        1.31 | reproduced           |
-| bond_floor    | CAGR   |  7.44% |       9.35% | partially reproduced |
-| bond_floor    | maxDD  | 18.91% |      17.36% | reproduced           |
+| all_weather   | Sharpe |   1.19 |        1.12 | reproduced           |
+| all_weather   | CAGR   |  9.16% |      12.12% | partially reproduced |
+| all_weather   | maxDD  | 17.08% |      27.55% | not reproduced       |
+| bond_floor    | Sharpe |   1.29 |        1.33 | reproduced           |
+| bond_floor    | CAGR   |  7.44% |       9.62% | partially reproduced |
+| bond_floor    | maxDD  | 18.91% |      17.34% | reproduced           |
 
 ### Qualitative claims
 
@@ -95,9 +95,11 @@ cash. 60 cases plus two benchmarks.
   in favour of score-weighted. Verdict: partially reproduced.
 * **OACI vs. Hungarian vs. Constrained within each family, all-weather.**
   Paper SHMM: OACI 1.19 > Hungarian 0.98 > Constrained 0.83. Replication
-  SHMM: OACI 1.11 > Hungarian 0.86 > Constrained 0.78. Verdict: reproduced.
-  Paper SMM: OACI 1.20 > Constrained 0.93. Replication SMM: OACI 1.12 >
-  Constrained 0.79. Verdict: reproduced.
+  SHMM: CONST 1.15 ≈ OACI 1.12 > HUNG 0.99. Verdict: partially reproduced
+  (OACI leading claim does not hold on the replication's Constrained-EM
+  fits, which do not drive Fragile toward zero as the paper's do). Paper
+  SMM: OACI 1.20 > Constrained 0.93. Replication SMM: CONST 1.13 ≈ OACI
+  1.11 > HUNG 1.03. Verdict: partially reproduced.
 
 ## 3. Seven-Asset Fixed Regime Portfolio Estimation and Backtests
 
@@ -111,14 +113,14 @@ backtests over February 1990 through April 2026.
 | Setting | Metric | Paper  | Replication | Verdict              |
 |---------|--------|-------:|------------:|----------------------|
 | eta=0   | Sharpe |   1.25 |        0.49 | not reproduced       |
-| eta=0   | CAGR   |  5.94% |       4.26% | partially reproduced |
-| eta=0   | maxDD  |  7.26% |      45.91% | not reproduced       |
-| eta=20  | Sharpe |   0.87 |        0.93 | reproduced           |
-| eta=20  | CAGR   |  8.10% |       7.40% | reproduced           |
-| eta=20  | maxDD  | 29.40% |      35.71% | reproduced           |
-| eta=40  | Sharpe |   0.73 |        0.96 | partially reproduced |
-| eta=40  | CAGR   |  7.74% |       7.56% | reproduced           |
-| eta=40  | maxDD  | 35.62% |      34.94% | reproduced           |
+| eta=0   | CAGR   |  5.94% |       4.27% | partially reproduced |
+| eta=0   | maxDD  |  7.26% |      45.89% | not reproduced       |
+| eta=20  | Sharpe |   0.87 |        0.95 | reproduced           |
+| eta=20  | CAGR   |  8.10% |       7.51% | reproduced           |
+| eta=20  | maxDD  | 29.40% |      35.46% | reproduced           |
+| eta=40  | Sharpe |   0.73 |        0.98 | partially reproduced |
+| eta=40  | CAGR   |  7.74% |       7.68% | reproduced           |
+| eta=40  | maxDD  | 35.62% |      34.68% | reproduced           |
 
 ### Qualitative claims
 
